@@ -4,10 +4,10 @@ class Solution {
         int[] arr = new int[2];
 
         for (int idx = 0; idx < nums.length; idx++) {
-            Integer toSearch = target - nums[idx];
+            int complement = target - nums[idx];
 
-            if (hashMap.containsKey(toSearch)) {
-                arr[0] = hashMap.get(toSearch);
+            if (hashMap.containsKey(complement)) {
+                arr[0] = hashMap.get(complement);
                 arr[1] = idx;
                 return arr;
             }

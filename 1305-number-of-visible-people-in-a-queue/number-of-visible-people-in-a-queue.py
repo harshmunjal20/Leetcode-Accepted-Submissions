@@ -1,23 +1,17 @@
 class Solution:
     def canSeePersonsCount(self, heights: list[int]) -> list[int]:
-        heightsLen = len(heights)
+        totalHeights = len(heights)
         stack = []
-        ans = [0] * heightsLen
-        stack.append(heightsLen - 1)
+        ans = [0] * totalHeights
 
-        for idx in range(heightsLen - 2, -1, -1):
-            count = 0
-
+        for idx in range(totalHeights - 1, -1, -1):
             while stack and heights[stack[-1]] < heights[idx]:
-                count += 1
+                ans[idx] += 1
                 stack.pop()
 
             if stack:
-                ans[idx] = count + 1
-            else:
-                ans[idx] = count
-
+                ans[idx] += 1
+            
             stack.append(idx)
 
         return ans
-            
